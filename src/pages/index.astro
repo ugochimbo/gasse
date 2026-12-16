@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import { name } from '../data/site';
+---
+<Site title="Books & Writing" description={`Explore books by ${name} and learn about the author.`}>
+  <section class="hero" aria-labelledby="title">
+    <img src="/lake.webp" srcset="/small.webp 1800w, /lake.webp 3200w" sizes="100vw"
+      width="3200" height="1500" alt="" fetchpriority="high" />
+    <div class="wrap">
+      <p class="label">Author</p>
+      <h1 id="title">Books <span>&amp;</span><br/><em>Writing</em></h1>
+      <a class="button" href="#books">Explore books <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+    </div>
+  </section>
+  <div class="wrap details">
+    <section id="books"><h2>Books</h2><p>Book details coming soon.</p></section>
+    <section id="about"><h2>About {name}</h2><p>Author biography coming soon.</p></section>
+  </div>
+</Site>

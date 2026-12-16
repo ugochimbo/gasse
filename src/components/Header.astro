@@ -1,0 +1,11 @@
+---
+import { name, navigation } from '../data/site';
+---
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/book.svg" width="42" height="42" alt="" />{name}</a>
+    <nav aria-label="Main">
+      {navigation.map(({ href, label }) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </div>
+</header>
