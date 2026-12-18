@@ -1,63 +1,97 @@
 :root {
-  --ink: #143c3c;
-  --paper: #faf6ea;
-  --accent: #a64c27;
-  --line: #143c3c30;
+  --ink: #32271f;
+  --paper: #faf6ec;
+  --accent: #a33e1e;
+  --line: #572d1929;
   --display: "EB Garamond Variable", Georgia, serif;
-  font: 16px/1.6 "DM Sans Variable", sans-serif;
+  --bar: 86px;
+  font: 16px/1.65 "DM Sans Variable", sans-serif;
   color: var(--ink);
   background: var(--paper);
+  scroll-padding-top: var(--bar);
 }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
 * { box-sizing: border-box }
-body, h1, h2, p { margin: 0 }
-a { color: inherit; text-decoration: none }
-a:hover { text-decoration: underline; text-underline-offset: .4em }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
-.skip { position: absolute; top: -6rem; padding: 1rem; background: white; z-index: 1 }
+body,h1,h2,h3,p { margin: 0 }
+a { color: inherit; text-underline-offset: .35em }
+:focus-visible { outline: 3px solid #126473; outline-offset: 4px }
+.skip { position: fixed; top: -6rem; padding: 1rem; background: white; z-index: 4 }
 .skip:focus { top: 0 }
-.wrap { width: min(84%, 1320px); margin: auto }
-header, footer { background: #fcf9f1 }
-header { border-bottom: 1px solid var(--line) }
-header .wrap, footer .wrap, nav, .brand, .button, .label {
+.wrap { width: min(83%, 1180px); margin: auto }
+header { position: sticky; top: 0; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line) }
+header .wrap, footer .wrap, nav, .brand, .button, .label, .actions, .edition {
   display: flex; align-items: center; justify-content: space-between;
 }
-header .wrap { min-height: 92px }
-.brand { gap: .65rem; font: 550 2.3rem var(--display); letter-spacing: -.04em }
-nav { gap: clamp(1rem, 3.5vw, 4rem); font-weight: 550 }
+header .wrap { height: calc(var(--bar) - 1px) }
+.brand { gap: .65rem; font: 560 2rem var(--display); letter-spacing: -.04em }
+nav { gap: clamp(1.5rem, 3.5vw, 4rem); font-weight: 550 }
+header a, .button { text-decoration: none }
 nav a { padding-block: .6rem }
-[aria-current] { text-decoration: underline var(--accent) 2px; text-underline-offset: .55rem }
-.hero { position: relative; isolation: isolate; display: grid; min-height: clamp(540px, 47vw, 850px) }
-.hero img { position: absolute; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 62% center }
-.hero .wrap { padding: 4rem 0 }
-.label { justify-content: start; gap: 1rem; color: var(--accent); text-transform: uppercase; letter-spacing: .22em; font-weight: 700; font-size: .82rem }
+nav a:hover, [aria-current] { color: var(--accent); text-decoration: underline 2px; text-underline-offset: .55rem }
+#home { background: url('/savanna.webp') bottom center / 100% auto no-repeat }
+.hero, .split { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 7% }
+.hero { padding-block: clamp(4rem,5vw,6rem) clamp(7rem,9vw,11rem) }
+.label { justify-content: start; gap: 1rem; color: var(--accent); text-transform: uppercase; letter-spacing: .19em; font: 700 .8rem/1.4 "DM Sans Variable",sans-serif }
 .label::before { content: ''; width: 42px; border-top: 1px solid }
-h1 { margin: .2em 0 .4em; font: 450 clamp(6rem, 9.2vw, 10rem)/.87 var(--display); letter-spacing: -.055em }
-h1 span { color: var(--accent); font-style: italic; font-size: .8em }
-h1 em { font-weight: 400 }
-.button { width: fit-content; gap: 1.6rem; padding: 1rem 1.6rem; border-radius: 2rem; background: var(--ink); color: white; font-weight: 550 }
-.button:hover { background: #235655; text-decoration: none }
-.details { display: grid; grid-template-columns: 1fr 1fr; padding-block: clamp(3rem, 6vw, 7rem) }
-.details section + section { padding-left: 15%; border-left: 1px solid var(--line) }
-h2 { font: 450 clamp(2.4rem, 4vw, 4rem)/1.15 var(--display); letter-spacing: -.04em; margin-bottom: .3em }
-.details p { color: #475958 }
-footer { border-top: 1px solid var(--line); font-size: .9rem }
+h1 { margin: .17em 0 .25em; font: 450 clamp(5.5rem, 9.65vw, 9rem)/.82 var(--display); letter-spacing: -.055em }
+h1 em { display: block; color: var(--accent); font-weight: 430 }
+.intro { max-width: 24em; font-size: clamp(1.08rem,1.4vw,1.32rem); color: #534436 }
+.actions { justify-content: start; gap: 2rem; margin-top: 2rem; font-weight: 600 }
+.button { width: fit-content; gap: 1.3rem; padding: .93rem 1.6rem; border-radius: 2rem; background: var(--accent); color: white }
+.button:hover { background: #763116 }
+.text-link { text-decoration-color: var(--accent); text-underline-offset: .45em }
+.text-link:hover, summary:hover { color: var(--accent) }
+.portrait { position: relative; width: 89%; justify-self: center; aspect-ratio: .845; border-radius: 50% 50% 4px 4px / 42.25% 42.25% 4px 4px }
+.portrait img { display: block; height: 100%; width: 100%; object-fit: cover; object-position: center 32%; border-radius: inherit }
+.portrait::before { content: ''; position: absolute; inset: -14px -14px 14px 14px; border: 1px solid #ba713b; border-radius: inherit; z-index: 0 }
+.portrait img { position: relative }
+.portrait::after { content: ''; position: absolute; width: 37%; aspect-ratio: 1.37; left: -37%; top: 5%; background: url('/birds.svg') center/contain no-repeat }
+.split { padding-block: clamp(4rem,7vw,7.5rem); gap: 10%; font-size: 1.1rem }
+.split>img { width: 100%; height: auto; border-radius: 4px }
+h2,h3 { font: 470 clamp(2.8rem,4.6vw,4.7rem)/1 var(--display); letter-spacing: -.045em; margin: .32em 0 .45em }
+p+p,details { margin-top: 1em }
+#about { background: var(--paper) }
+#books { background: #f3ead7 }
+.edition { justify-content: start; gap: .7rem; font-weight: 550; font-size: 1rem }
+summary { color: var(--accent); cursor: pointer; font-weight: 600 }
+details p { margin-top: .6em }
+#contact,footer { background: var(--ink); color: var(--paper) }
+#contact { text-align: center; padding: 5rem 0 }
+#contact h2 { margin-top: 0 }
+footer { border-top: 1px solid #ffffff35; font-size: .9rem }
 footer .wrap { padding-block: 2rem }
-@media (max-width: 1000px) {
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--paper) 10%, transparent 65%) }
-}
-@media (max-width: 720px) {
+@media (max-width: 980px) {
   .wrap { width: 89% }
-  header .wrap { min-height: 72px; flex-wrap: wrap }
-  .brand { font-size: 1.7rem; gap: .35rem }
-  .brand img { width: 30px }
-  nav { font-size: .88rem; gap: 3.5vw }
-  .hero { display: block; min-height: 0; padding-bottom: 76vw }
-  .hero .wrap { padding: 2.75rem 0 0; text-align: center }
-  .label, .button { margin: auto; width: fit-content }
-  .label::after { content:''; width:42px; border-top:1px solid }
-  h1 { font-size: clamp(4.6rem, 20vw, 7rem) }
-  .hero img { bottom: 0; height: 80vw; object-position: right }
-  .hero::after { background: linear-gradient(var(--paper), transparent 25%); inset: auto 0 0; height: 80vw }
-  .details { grid-template-columns: 1fr; gap: 2rem }
-  .details section + section { padding: 2rem 0 0; border: 0; border-top: 1px solid var(--line) }
+  .hero,.split { gap: 5% }
+  .portrait { width: 95% }
+  .portrait::after { width: 29%; left: -24%; top: 1% }
+  .actions { gap: 1.3rem }
+  .button { padding: .8rem 1.2rem }
 }
+@media (max-width: 760px) {
+  :root { --bar: 105px }
+  header .wrap { flex-direction: column; justify-content: center; gap: 3px }
+  .brand { font-size: 1.7rem; gap: .45rem }
+  .brand img { width: 33px }
+  nav { width: min(100%,390px); font-size: .94rem; gap: .7rem }
+  .hero, .split { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3rem }
+  #home { background-size: auto 46vw; background-position: 18% bottom }
+  .hero { text-align: center; padding-bottom: 13vw; gap: 3.5rem }
+  .hero .label, .intro { margin-inline: auto; width: fit-content }
+  .hero .label::after { content:''; width:42px; border-top:1px solid }
+  .label { font-size: .7rem; gap: .7rem }
+  h1 { font-size: clamp(5rem, 21vw, 7rem); margin-block: .23em .3em }
+  .intro { font-size: 1.05rem }
+  .actions { justify-content: center; font-size: .93rem; margin-top: 1.5rem }
+  .button { gap: .65rem }
+  .portrait { width: min(76%,355px) }
+  .portrait::before { inset: -9px -9px 9px 9px }
+  .portrait::after { width: 35%; left: -19% }
+  .split { font-size: 1rem }
+  .split>img { max-width: 420px; justify-self: center }
+  .photo { order: 1 }
+}
+.earlier { padding-bottom: 4rem }
+.earlier article { display: flex; align-items: center; gap: 1.5rem; border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 2rem }
+.earlier img { max-width: 24% }
+.earlier h4 { font: 500 2rem/1.1 var(--display); margin: 0 0 .4em }

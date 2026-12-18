@@ -1,9 +1,9 @@
-# Gasse
+# Charles Gasse
 
-English, static Astro author homepage. Replace the provisional name in
-`src/data/site.ts` and the book and biography placeholders in
-`src/pages/index.astro`. Theme values live in `src/styles/theme.css`.
-Keep the local book icon, landscape variants and social artwork in `public/` in sync.
+Edit the biography in `src/pages/index.astro`. Add verified titles newest first
+and set the public contact email in `src/data/site.ts`. The first title appears
+above the earlier books. Keep artwork in `public/` and theme values in
+`src/styles/theme.css`.
 
 ## Local development
 

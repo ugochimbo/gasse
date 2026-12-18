@@ -1,0 +1,8 @@
+<svg viewBox="0 0 200 146" xmlns="http://www.w3.org/2000/svg" fill="#6c452c">
+<defs><path id="bird" d="M0 0Q15 0 28 8Q39 -4 61 -5Q42 1 32 14L27 15Q17 5 0 0"/></defs>
+<use href="#bird" transform="translate(22 64) rotate(-8)"/>
+<use href="#bird" transform="translate(100 36) rotate(-15) scale(.73)"/>
+<use href="#bird" transform="translate(89 87) rotate(10) scale(.56)"/>
+<use href="#bird" transform="translate(150 59) rotate(-7) scale(.39)"/>
+<use href="#bird" transform="translate(4 118) rotate(12) scale(.41)"/>
+</svg>
