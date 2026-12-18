@@ -95,3 +95,11 @@ footer .wrap { padding-block: 2rem }
 .earlier article { display: flex; align-items: center; gap: 1.5rem; border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 2rem }
 .earlier img { max-width: 24% }
 .earlier h4 { font: 500 2rem/1.1 var(--display); margin: 0 0 .4em }
+.series { color: var(--accent); font-size: .95rem; font-weight: 600; margin-bottom: .5rem }
+#books-title + .series { margin-top: 1.5rem }
+#books .split h3 { font-size: clamp(2.15rem, 3.6vw, 3.7rem); line-height: 1.02; text-wrap: balance }
+#contact a { font-size: clamp(1.15rem, 2vw, 1.6rem) }
+@media (max-width: 500px) {
+  .earlier article { align-items: start; gap: .75rem }
+  .earlier h4 { font-size: 1.6rem }
+}

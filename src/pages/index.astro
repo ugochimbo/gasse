@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import { books, contactEmail } from '../data/site';
 const [featured, ...earlier] = books;
 ---
-<Site title="Author & Storyteller" description={`Meet Charles Gasse, author of ${featured.title}, and discover the African wildlife and family stories behind his children’s books.`}>
+<Site title="Author & Storyteller" description={`Meet Charles Gasse, author of The Adventures of Honey the Hyena and Tsuro and Shumba, and discover the African wildlife and family stories behind his children’s books.`}>
   <section id="home" aria-labelledby="author">
     <div class="wrap hero">
       <div>
@@ -34,9 +34,10 @@ const [featured, ...earlier] = books;
     <div class="wrap split">
       <div>
         <h2 class="label" id="books-title">{earlier.length ? 'Latest book' : 'Featured book'}</h2>
+        {featured.series && <p class="series">{featured.series}</p>}
         <h3>{featured.title}</h3>
         <p>{featured.description}</p>
-        <p class="edition"><img src="/book.svg" width="28" height="28" alt="" />{featured.editions}</p>
+        {featured.editions && <p class="edition"><img src="/book.svg" width="28" height="28" alt="" />{featured.editions}</p>}
         <details>
           <summary>Find the book</summary>
           <p>Ask your local bookshop or library for <cite>{featured.title}</cite> by Charles Gasse, or <a href={'https://search.worldcat.org/search?q=' + encodeURIComponent(featured.title + ' Charles Gasse')}>search WorldCat</a>.</p>
@@ -50,7 +51,12 @@ const [featured, ...earlier] = books;
         {earlier.map(book => (
           <article>
             <img src={book.image} alt={book.alt} loading="lazy" width="100" />
-            <div><h4>{book.title}</h4><p>{book.description}</p><small>{book.editions}</small></div>
+            <div>
+              {book.series && <p class="series">{book.series}</p>}
+              <h4>{book.title}</h4>
+              {book.description && <p>{book.description}</p>}
+              {book.editions && <small>{book.editions}</small>}
+            </div>
           </article>
         ))}
       </div>
@@ -59,7 +65,7 @@ const [featured, ...earlier] = books;
   <section id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <h2 id="contact-title">Contact</h2>
-      {contactEmail ? <a href={'mailto:' + contactEmail}>{contactEmail}</a> : <p>Contact details for Charles will be available soon.</p>}
+      <a href={'mailto:' + contactEmail}>{contactEmail}</a>
     </div>
   </section>
 </Site>
