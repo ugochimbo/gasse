@@ -63,7 +63,6 @@ summary { display: list-item; width: fit-content; margin: .9rem auto 0; font-wei
 summary:hover { text-decoration: underline }
 #about { display: grid; grid-template-columns: 53% 37%; justify-content: space-between; align-items: center; padding-block: 7vw }
 #about p+p { margin-top: 1em }
-.subtitle { font: italic 600 1.28rem/1.45 var(--serif); color: var(--denim) }
 .photo { border-radius: 48% 48% 1rem 1rem / 36% 36% 1rem 1rem }
 #contact,footer { background: var(--navy); color: white }
 #contact { text-align: center; padding: 4rem 1rem }
