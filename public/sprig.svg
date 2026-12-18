@@ -1,0 +1,26 @@
+<svg viewBox="0 0 180 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0Q-16-37 12-65Q26-21 0 0" fill="currentColor"/>
+      <path d="M0 0Q1-27 10-56" fill="none" stroke="#faf6ed" stroke-opacity=".6"/>
+    </g>
+  </defs>
+  <g stroke="#284c36" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M16 226Q107 197 134 63M47 212Q74 166 62 117M92 166Q125 159 158 130"/>
+  </g>
+  <g color="#284c36">
+    <use href="#leaf" transform="translate(133 68) rotate(7)"/>
+    <use href="#leaf" transform="translate(123 101) rotate(-35)"/>
+    <use href="#leaf" transform="translate(114 125) rotate(35)"/>
+    <use href="#leaf" transform="translate(99 155) rotate(-27) scale(1.13)"/>
+    <use href="#leaf" transform="translate(76 186) rotate(66) scale(1.24)"/>
+    <use href="#leaf" transform="translate(52 207) rotate(84) scale(1.18)"/>
+  </g>
+  <g color="#577451">
+    <use href="#leaf" transform="translate(63 135) rotate(-19) scale(.8)"/>
+    <use href="#leaf" transform="translate(64 173) rotate(-54)"/>
+    <use href="#leaf" transform="translate(48 207) rotate(-55) scale(.72)"/>
+    <use href="#leaf" transform="translate(128 153) rotate(54) scale(.85)"/>
+  </g>
+  <g fill="#D8AE64"><circle cx="153" cy="111" r="5"/><circle cx="168" cy="101" r="4"/><circle cx="163" cy="84" r="3"/></g>
+</svg>

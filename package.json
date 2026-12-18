@@ -11,8 +11,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "5.3.1",
-    "@fontsource-variable/eb-garamond": "5.3.1",
+    "@fontsource-variable/lora": "5.3.1",
+    "@fontsource-variable/nunito": "5.3.1",
     "astro": "7.5.2"
   }
 }
