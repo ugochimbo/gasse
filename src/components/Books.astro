@@ -1,0 +1,58 @@
+---
+import { books } from '../data/site';
+import FindBook from './FindBook.astro';
+---
+<section id="books" aria-label="Books by Charles Gasse">
+  <div class="shelf">
+    <button class="prev" aria-label="Previous book" hidden>
+      <svg viewBox="0 0 42 24" aria-hidden="true"><path d="M40 12H2L13 1M2 12l11 11"/></svg>
+    </button>
+    <div class="covers">
+      {books.map((book, i) => (
+        <a href={'#book-' + book.isbn} aria-label={'Show details for ' + book.title} data-book={i}>
+          {i === 0 && <span class="tag">Latest book</span>}
+          <img src={book.image} alt={`Cover of ${book.title}`} width={book.width} height={book.height} loading="lazy" />
+        </a>
+      ))}
+    </div>
+    <button class="next" aria-label="Next book" hidden>
+      <svg viewBox="0 0 42 24" aria-hidden="true"><path d="M2 12H40L29 1M40 12 29 23"/></svg>
+    </button>
+  </div>
+  <div class="descriptions" aria-live="polite" aria-atomic="true">
+    {books.map(book => (
+      <article id={'book-' + book.isbn}>
+        <p class="series">{book.series ?? book.editions}</p>
+        <h2>{book.title}</h2>
+        <p>{book.description}</p>
+        <FindBook isbn={book.isbn} />
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  const shelf = document.querySelector<HTMLElement>('.shelf')!;
+  const covers = Array.from(shelf.querySelectorAll('a'));
+  const articles = document.querySelectorAll<HTMLElement>('.descriptions article');
+  let current = 0;
+  function show(index: number) {
+    current = (index + covers.length) % covers.length;
+    covers.forEach((cover, i) => {
+      const slot = (i - current + 1 + covers.length) % covers.length;
+      cover.style.order = String(slot);
+      cover.setAttribute('aria-current', String(i === current));
+      articles[i].hidden = i !== current;
+    });
+  }
+  covers.forEach((cover, i) => cover.addEventListener('click', event => {
+    event.preventDefault();
+    show(i);
+  }));
+  shelf.querySelectorAll('button').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => show(current + (button.matches('.next') ? 1 : -1)));
+  });
+  document.querySelector('.jump')?.addEventListener('click', () => show(0));
+  shelf.classList.add('interactive');
+  show(0);
+</script>

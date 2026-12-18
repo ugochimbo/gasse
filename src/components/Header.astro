@@ -2,27 +2,8 @@
 import { name, navigation } from '../data/site';
 ---
 <header>
-  <div class="wrap">
-    <a class="brand" href="#home">{name}</a>
-    <nav aria-label="Main">
-      {navigation.map(label => <a href={'#' + label.toLowerCase()}>{label}</a>)}
-    </nav>
-  </div>
+  <a class="brand" href="#home">{name}</a>
+  <nav aria-label="Main">
+    {navigation.map(label => <a href={'#' + label.toLowerCase()}>{label}</a>)}
+  </nav>
 </header>
-<script>
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav a'));
-  const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id]"));
-  function highlight() {
-    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const visible = sections.filter(section => section.getBoundingClientRect().top <= Math.max(112, innerHeight * 0.32));
-    const current = bottom ? 'contact' : visible.at(-1)?.id ?? 'home';
-    for (const link of links) {
-      if (link.hash === '#' + current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  highlight();
-  window.addEventListener('scroll', highlight, { passive: true });
-  window.addEventListener('hashchange', highlight);
-  window.addEventListener('resize', highlight);
-</script>

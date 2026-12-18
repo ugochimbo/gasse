@@ -1,79 +1,35 @@
 ---
 import Site from '../layouts/Site.astro';
-import FindBook from '../components/FindBook.astro';
-import { books, contactEmail } from '../data/site';
-const [featured, ...earlier] = books;
+import Books from '../components/Books.astro';
+import { contactEmail } from '../data/site';
 ---
-<Site title="Children’s Author & Storyteller" description="Meet Charles Gasse and explore his children’s books, from the Zimbabwean folktale Tsuro and Shumba to the adventures of Honey the Hyena.">
-  <section id="home" class="wrap hero" aria-labelledby="welcome">
-    <div>
-      <p class="label">Children’s author &amp; storyteller</p>
-      <h1 id="welcome">Big adventures<span>.</span><br />Timeless <span class="marked">stories<span>.</span></span></h1>
-      <p class="intro">Welcome to the world of Charles Gasse, where African folktales, unlikely friendships and a mischievous hyena bring laughter to story time.</p>
-      <a class="button" href="#books">Explore My Books
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-      </a>
-    </div>
+<Site title="Author" description="Meet Charles Gasse, author of Tsuro and Shumba and The Adventures of Honey the Hyena. Explore his books and the African storytelling traditions behind them.">
+  <section id="home" aria-labelledby="welcome">
     <div class="portrait">
-      <img src="/portrait.webp" width="1400" height="1050" fetchpriority="high" alt="Charles Gasse smiling in a brown sweater and glasses" />
-      <img class="sprig" src="/sprig.svg" width="180" height="240" alt="" />
+      <img src="/charles-gasse.png" width="1448" height="1086" fetchpriority="high" alt="Charles Gasse smiling in a brown sweater and glasses" />
     </div>
-  </section>
-  <div class="wrap divider" aria-hidden="true"><span></span></div>
-  <section id="books" class="wrap" aria-labelledby="books-title">
-    <h2 id="books-title">My Books</h2>
-    <article class="feature">
-      <img class="cover" src={featured.image} alt={`Cover of ${featured.title}`} width={featured.width} height={featured.height} loading="lazy" />
-      <div>
-        <p class="label">Latest book</p>
-        <h3>{featured.title}</h3>
-        <p class="series">{featured.series}</p>
-        <p>{featured.description}</p>
-        <FindBook isbn={featured.isbn} />
-      </div>
-    </article>
-    <div class="earlier">
-      {earlier.map(book => (
-        <article>
-          <img class="cover" src={book.image} alt={`Cover of ${book.title}`} width={book.width} height={book.height} loading="lazy" />
-          <div>
-            <h3>{book.title}</h3>
-            <p class="series">{book.series ?? book.editions}</p>
-            <p>{book.description}</p>
-            <FindBook isbn={book.isbn} />
-          </div>
-        </article>
-      ))}
+    <div class="intro">
+      <h1 id="welcome">Charles Gasse is an <em>author</em> whose stories draw on the folktales of Zimbabwe.</h1>
+      <p>Charles grew up near Zambia’s game reserves, listening to his mother tell stories about the animals of her native Zimbabwe. Today, a clever hare, a hungry lion and a hyena named Honey inhabit the pages of his books.</p>
+      <a class="jump" href="#books">Explore the latest book <span aria-hidden="true">↓</span></a>
     </div>
+    <div class="shapes" aria-hidden="true"></div>
   </section>
-  <section id="about" aria-labelledby="bio">
-    <div class="wrap split">
-      <img class="photo" src="/charles-with-books.webp" alt="Charles Gasse holding all three of his children’s books" width="1536" height="2048" loading="lazy" />
-      <div>
-        <h2 id="bio">About the Author</h2>
-        <p>Charles Gasse was born in Mount Darwin, Zimbabwe, and grew up near Zambia’s game reserves. By the age of four, he was telling stories about the people and animals he met on his travels with his father.</p>
-        <p>Today, Charles lives in Bonn, Germany, where he leads a school music club. He teaches children to play the didgeridoo and makes instruments himself.</p>
-        <p>Charles is also a philanthropist and volunteers with <strong>Ukupela Foundation e.V.</strong></p>
-      </div>
+  <Books />
+  <section id="about" class="wrap" aria-labelledby="bio">
+    <div>
+      <h2 id="bio">Meet Charles Gasse</h2>
+      <p class="subtitle">Author, storyteller, husband, father and grandfather.</p>
+      <p>Beyond the pages of his books, Charles Gasse is a husband, a father of three, a grandfather, and a cherished friend and family member to many.</p>
+      <p>Through his stories, Charles brings together humour, imagination and the rich tradition of African storytelling. His books invite young readers and grown-ups alike into a world of adventure, unexpected friendships and laughter.</p>
+      <p>His stories celebrate the joy of discovery, the beauty of our differences and the timeless magic of sharing a good story across generations.</p>
+      <p>Charles is also a philanthropist and volunteers with <strong>Ukupela Foundation e.V.</strong></p>
     </div>
+    <img class="photo" src="/charles-with-books.webp" alt="Charles Gasse holding his three books" width="1536" height="2048" loading="lazy" />
   </section>
-  <section class="roots" aria-labelledby="roots-title">
-    <div class="wrap split">
-      <img src="/acacia.svg" alt="" width="360" height="220" loading="lazy" />
-      <div>
-        <p class="label">African storytelling</p>
-        <h2 id="roots-title">Where the stories began</h2>
-        <p>Long before Charles put pen to paper, he listened to his mother tell folktales from Zimbabwe. In those stories, a quick wit could get a little hare further than a lion’s strength.</p>
-        <p>Charles brings that tradition to the page in <cite>Tsuro and Shumba</cite>, a tale of a hungry lion, a clever hare and a game that brings the animals together.</p>
-      </div>
-    </div>
-  </section>
-  <section id="contact" class="wrap" aria-labelledby="contact-title">
-    <h2 id="contact-title">Get in touch</h2>
-    <p>Have a question about a book or a story to share with Charles?</p>
-    <a class="button" href={'mailto:' + contactEmail}>
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-      {contactEmail}
-    </a>
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>For book enquiries or a note to Charles</p>
+    <a href={'mailto:' + contactEmail}>{contactEmail}</a>
   </section>
 </Site>
