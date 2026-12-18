@@ -1,4 +1,5 @@
 ---
+import FindBook from '../components/FindBook.astro';
 import Site from '../layouts/Site.astro';
 import { books, contactEmail } from '../data/site';
 const [featured, ...earlier] = books;
@@ -21,7 +22,7 @@ const [featured, ...earlier] = books;
     </div>
   </section>
   <section id="about" class="wrap split" aria-labelledby="bio">
-    <img class="photo" src="/portrait.webp" alt="Portrait of Charles wearing glasses" width="1400" height="1050" loading="lazy" />
+    <img class="photo" src="/charles-with-books.webp" alt="Charles Gasse holding all three of his children’s books" width="1536" height="2048" loading="lazy" />
     <div>
       <p class="label">About</p>
       <h2 id="bio">Meet Charles</h2>
@@ -38,24 +39,22 @@ const [featured, ...earlier] = books;
         <h3>{featured.title}</h3>
         <p>{featured.description}</p>
         {featured.editions && <p class="edition"><img src="/book.svg" width="28" height="28" alt="" />{featured.editions}</p>}
-        <details>
-          <summary>Find the book</summary>
-          <p>Ask your local bookshop or library for <cite>{featured.title}</cite> by Charles Gasse, or <a href={'https://search.worldcat.org/search?q=' + encodeURIComponent(featured.title + ' Charles Gasse')}>search WorldCat</a>.</p>
-        </details>
+        <FindBook isbn={featured.isbn} />
       </div>
-      <img class="art" src={featured.image} alt={featured.alt} width="500" height="380" loading="lazy" />
+      <img class="cover" src={featured.image} alt={`Cover of ${featured.title}`} width={featured.width} height={featured.height} loading="lazy" />
     </div>
     {earlier.length > 0 && (
       <div class="wrap earlier">
         <h3 class="label">Earlier books</h3>
         {earlier.map(book => (
           <article>
-            <img src={book.image} alt={book.alt} loading="lazy" width="100" />
+            <img src={book.image} class="cover" alt={`Cover of ${book.title}`} loading="lazy" width={book.width} height={book.height} />
             <div>
               {book.series && <p class="series">{book.series}</p>}
               <h4>{book.title}</h4>
-              {book.description && <p>{book.description}</p>}
+              <p>{book.description}</p>
               {book.editions && <small>{book.editions}</small>}
+              <FindBook isbn={book.isbn} />
             </div>
           </article>
         ))}

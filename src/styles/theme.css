@@ -103,3 +103,14 @@ footer .wrap { padding-block: 2rem }
   .earlier article { align-items: start; gap: .75rem }
   .earlier h4 { font-size: 1.6rem }
 }
+#about .photo { max-width: 24rem; justify-self: center }
+.cover { box-shadow: 0 12px 24px #44221624, 0 2px 6px #44221620; border-radius: 2px }
+#books .cover { height: auto; justify-self: center }
+#books .split .cover { width: min(80%, 19rem) }
+.earlier .cover { width: 7.5rem }
+.earlier details { margin-top: .5rem; font-size: .95rem }
+.earlier article > div { min-width: 0; overflow-wrap: anywhere }
+@media (max-width: 500px) {
+  .earlier article { display: block }
+  .earlier .cover { display: block; max-width: 50%; margin-bottom: 1.25rem }
+}

@@ -1,0 +1,8 @@
+---
+interface Props { isbn: string }
+const { isbn } = Astro.props;
+---
+<details>
+  <summary>Find the book</summary>
+  <p>Ask a bookshop or library for ISBN {isbn}, or <a href={'https://search.worldcat.org/search?q=bn%3A' + isbn}>search WorldCat</a>.</p>
+</details>
