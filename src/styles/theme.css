@@ -5,8 +5,6 @@
   --denim: #27557e;
   --slate: #365775;
   --gold: #945d28;
-  --mist: #b3c9da;
-  --steel: #7295af;
   --serif: "Playfair Display Variable", Georgia, serif;
   --bar: clamp(95px, 8.6vw, 155px);
   color: var(--ink);
@@ -30,11 +28,10 @@ nav { width: min(80%,1480px); display: flex; gap: 1.6em; color: var(--slate); fo
 nav a { text-decoration: none; padding-block: .7rem }
 nav a:nth-child(3) { margin-left: auto }
 nav a:hover, nav a:focus-visible { text-decoration: underline }
-#home { position: relative; isolation: isolate; display: grid; grid-template-columns: 49.5% 37%; gap: 4.6%; align-items: center; padding: 4.4vw 0 7vw; overflow: clip }
+#home { display: grid; grid-template-columns: 49.5% 37%; gap: 4.6%; align-items: center; padding: 2.5vw 0 1.5vw }
 .portrait { position: relative; align-self: stretch; min-height: 41vw }
 .portrait img { position: absolute; height: 100%; object-fit: cover; object-position: 40% center; border-radius: 0 42% 1.25rem 0 / 0 52% 1.25rem 0 }
-.portrait::before { content: ''; position: absolute; z-index: -1; width: 33%; aspect-ratio: 1.08; background: var(--mist); right: -6%; top: -5.8%; border-radius: 43% 30% 42% 45%; transform: rotate(38deg) }
-.intro { padding: 4.4vw 0 8.5vw; max-width: 39rem }
+.intro { padding: 3vw 0; max-width: 39rem }
 .brand,h2 { color: var(--navy) }
 #contact h2 { color: inherit }
 h1 em { color: var(--gold) }
@@ -45,9 +42,6 @@ h1 { font-size: clamp(1.55rem,2.13vw,2.1rem); color: var(--denim); margin-bottom
 .jump { display: inline-flex; gap: .8rem; align-items: center; margin-top: 1.7rem; text-decoration: none; color: var(--slate); border-bottom: 1px solid; padding-bottom: .28rem }
 .jump span { font-size: 1.3rem; line-height: 1 }
 .jump:hover { color: var(--gold) }
-.shapes { position: absolute; bottom: -3vw; right: 5vw; height: 20vw; width: 25vw; z-index: -1 }
-.shapes::before,.shapes::after { content: ''; position: absolute; width: 69%; height: 90%; transform: rotate(32deg); border-radius: 44% 56% 24% 37% / 52% 48% 32% 42%; background: var(--navy) }
-.shapes::after { right: 0; top: 22%; transform: rotate(15deg); background: var(--steel); border-radius: 45% 55% 41% 50% / 68% 48% 52% 32% }
 #books { background: linear-gradient(var(--paper),#c4d6e5 63%,#dce6ed); padding: 7vw 0 5rem }
 .shelf { position: relative; width: min(90%,1500px); margin-inline: auto }
 .covers { display: flex; align-items: center; justify-content: space-between; margin-inline: 3% }
@@ -78,10 +72,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 footer :focus-visible,#contact :focus-visible { outline-color: white }
 @media (max-width: 1080px) {
   nav { width: 92%; gap: 1.1rem }
-  #home { grid-template-columns: 48% 42%; padding-top: 5vw }
-  .portrait::before { right: -4% }
-  .intro { padding-block: 3vw 11vw }
-  .shapes { right: 2vw; bottom: -5vw }
+  #home { grid-template-columns: 48% 42% }
   #books { padding-top: 5rem }
   #about { grid-template-columns: 55% 40% }
 }
@@ -92,12 +83,10 @@ footer :focus-visible,#contact :focus-visible { outline-color: white }
   nav { grid-area: 2/1; justify-content: space-between; width: min(90%,420px); gap: .35rem; font-size: .8rem }
   nav a:nth-child(3) { margin: 0 }
   #home, #about { grid-template-columns: 1fr; gap: 0 }
-  #home { padding: 8vw 0 0 }
+  #home { padding: 1rem 0 0 }
   .portrait { width: 88%; min-height: 0; aspect-ratio: 1.25 }
-  .portrait::before { width: 31%; right: -8%; top: -8% }
-  .intro { width: 84%; margin-inline: auto; padding: 2.3rem 0 29vw }
+  .intro { width: 84%; margin-inline: auto; padding: 2.3rem 0 0 }
   h1 { font-size: clamp(1.53rem,5vw,1.9rem); margin-bottom: .8em }
-  .shapes { width: 39vw; height: 29vw; bottom: -8vw; right: 5vw }
   .jump { font-size: .73rem; margin-top: 1.3rem }
   #books { padding-bottom: 3rem }
   .shelf { width: min(92%,460px) }
