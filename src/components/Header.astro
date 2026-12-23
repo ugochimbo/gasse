@@ -1,8 +1,8 @@
 ---
 import { name, navigation } from '../data/site';
 ---
-<header>
-  <a class="brand" href="#home">{name}</a>
+<header class="wrap">
+  <a class="brand" href="#home"><span aria-hidden="true">C. Gasse</span><span class="sr-only">{name}</span></a>
   <nav aria-label="Main">
     {navigation.map(label => <a href={'#' + label.toLowerCase()}>{label}</a>)}
   </nav>

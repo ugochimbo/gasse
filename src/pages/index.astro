@@ -1,23 +1,32 @@
 ---
 import Site from '../layouts/Site.astro';
 import Books from '../components/Books.astro';
-import { contactEmail } from '../data/site';
+import { books, contactEmail } from '../data/site';
 ---
 <Site title="Author" description="Explore Charles Gasse’s books, from Tsuro and Shumba to The Adventures of Honey the Hyena, and the African storytelling traditions behind them.">
-  <section id="home" aria-labelledby="welcome">
-    <div class="portrait">
-      <img src="/charles-gasse.png" width="1448" height="1086" fetchpriority="high" alt="Charles Gasse smiling in a brown sweater and glasses" />
-    </div>
-    <div class="intro">
-      <h1 id="welcome">Bestselling Author, <span>Storyteller,</span> and Cultural Enthusiast</h1>
-      <p>Charles grew up near Zambia’s game reserves, listening to his mother tell animal folktales from her native Zimbabwe. Today, a clever hare, a hungry lion and a hyena named Honey inhabit the pages of his books.</p>
-      <a class="jump" href="#books">Explore the latest book <span aria-hidden="true">↓</span></a>
+  <section id="home" class="hero" aria-labelledby="welcome">
+    <img class="hero-portrait" src="/charles-gasse.png" width="1448" height="1086" fetchpriority="high" alt="Charles Gasse smiling beside his bookshelf" />
+    <div class="wrap">
+      <div class="intro">
+        <p class="kicker">Author &amp; storyteller</p>
+        <h1 id="welcome">Charles<br /><em>Gasse</em></h1>
+        <p>In the stories his mother told him, even a hare could outwit a lion. Now Charles shares the humour of Zimbabwean folktales with a new generation.</p>
+        <a class="jump" href="#books">Explore the books <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
+  <div class="ribbon">
+    <a class="wrap" href={'#book-' + books[0].isbn}>
+      <img src={books[0].image} width={books[0].width} height={books[0].height} alt="Cover of the latest Honey the Hyena book" />
+      <div><p class="kicker">Latest book</p><span>{books[0].title}</span></div>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+  </div>
   <Books />
   <section id="about" class="wrap" aria-labelledby="bio">
     <div>
       <h2 id="bio">Beyond the Books</h2>
+      <p class="kicker">Bestselling Author, Storyteller, and Cultural Enthusiast</p>
       <p>Charles is a husband, a father of three and a grandfather. One of the joys of storytelling for him is sharing a laugh across generations.</p>
       <p>In Bonn, Germany, he leads a school music club where students learn to play the didgeridoo and try instruments from around the world. He even makes instruments himself.</p>
       <p>Charles is also a philanthropist and volunteers with <strong>Ukupela Foundation e.V.</strong></p>
@@ -25,7 +34,7 @@ import { contactEmail } from '../data/site';
     <img class="photo" src="/charles-with-books.webp" alt="Charles Gasse holding his three books" width="1536" height="2048" loading="lazy" />
   </section>
   <section id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
+    <h2 id="contact-title">Write to Charles</h2>
     <p>For book enquiries or a note to Charles</p>
     <a href={'mailto:' + contactEmail}>{contactEmail}</a>
   </section>
