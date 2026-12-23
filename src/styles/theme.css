@@ -1,6 +1,7 @@
 :root {
   --paper:#f7f1e7;
   --ink:#302115;
+  --section:#e8ddcc;
   --espresso:#251710;
   --gold:#f6cb86;
   --serif:"Source Serif 4 Variable",Georgia,serif;
@@ -47,17 +48,17 @@ h3{font-size:clamp(26px,2.1vw,38px);line-height:1.15}
 .ribbon .arrow{margin-left:auto;font-size:32px}
 .ribbon a:hover div>span{text-decoration:underline}
 #books,#about{padding-block:clamp(56px,6.6vw,108px)}
-#books{text-align:center}
+#books{text-align:center;background:var(--section);color:var(--ink)}
 #books h2{margin-bottom:46px}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%}
 .art{height:min(25vw,348px);display:flex;justify-content:center;align-items:end;margin-bottom:35px}
 .art img{width:auto;max-height:100%;max-width:100%;box-shadow:0 10px 19px -10px #14131180}
-article .kicker{color:#80522c;margin-bottom:12px}
+article .kicker{color:#6b482a;margin-bottom:12px}
 article>p:not(.kicker){margin:16px 0}
 summary{cursor:pointer;width:fit-content;font-weight:600;padding:7px 0;font-size:15px;margin:auto}
 summary:hover{text-decoration:underline}
 details p{font-size:15px;margin-top:12px}
-#about{background:#e8ddcc}
+#about{background:var(--section)}
 #about.wrap{width:100%;padding-inline:max(6.5%,calc((100% - 1280px)/2));display:grid;grid-template-columns:38% 1fr;align-items:center;gap:10%}
 #about>div{order:2}
 #about>img{order:1;max-width:400px;justify-self:center}
