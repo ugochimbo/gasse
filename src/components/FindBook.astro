@@ -3,7 +3,7 @@ interface Props { isbn: string; title: string }
 const { isbn, title } = Astro.props;
 const amazonUrl = 'https://www.amazon.de/s?k=' + encodeURIComponent(isbn);
 ---
-<a class="buy-book" href={amazonUrl} aria-label={'View ' + title + ' on Amazon'}>
+<a class="buy-book" href={amazonUrl} target="_blank" rel="noopener noreferrer" aria-label={'View ' + title + ' on Amazon (opens in a new tab)'}>
   View on Amazon <span aria-hidden="true">↗</span>
 </a>
 <details>
