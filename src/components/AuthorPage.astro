@@ -35,14 +35,27 @@ const { variant, title = variant ? (variant === "light" ? "Light hero preview" :
     <span></span>
   </div>
   <section id="about" class="wrap" aria-labelledby="bio">
-    <div>
+    <figure class="bio-photo">
+      <img src="/charles-with-books.webp" alt="Charles Gasse smiling and holding his three books" width="1536" height="2048" loading="lazy" />
+      <figcaption>Charles with his books</figcaption>
+    </figure>
+    <div class="bio-copy">
+      <p class="kicker bio-eyebrow">The person behind the stories</p>
       <h2 id="bio">Beyond the Books</h2>
-      <p class="kicker">Bestselling Author, Storyteller, and Cultural Enthusiast</p>
-      <p>Charles is a husband, a father of three and a grandfather. One of the joys of storytelling for him is sharing a laugh across generations.</p>
-      <p>In Bonn, Germany, he leads a school music club where students learn to play the didgeridoo and try instruments from around the world. He even makes instruments himself.</p>
-      <p>Charles is also a philanthropist and volunteers with <strong>Ukupela Foundation e.V.</strong></p>
+      <p class="bio-tagline">Bestselling Author, Storyteller, and Cultural Enthusiast</p>
+      <p class="bio-intro">A husband, a father of three and a grandfather.</p>
+      <p class="bio-summary">For Charles, one of the joys of storytelling is sharing a laugh across generations.</p>
+      <div class="bio-details">
+        <div>
+          <h3>A life filled with music</h3>
+          <p>In Bonn, Germany, Charles leads a school music club where students explore instruments from around the world, including the didgeridoo. He even makes instruments himself.</p>
+        </div>
+        <div>
+          <h3>Giving back</h3>
+          <p>Charles is also a philanthropist and volunteers with <strong>Ukupela Foundation e.V.</strong></p>
+        </div>
+      </div>
     </div>
-    <img class="photo" src="/charles-with-books.webp" alt="Charles Gasse holding his three books" width="1536" height="2048" loading="lazy" />
   </section>
   <section id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Write to Charles</h2>
