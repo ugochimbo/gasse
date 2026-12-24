@@ -23,16 +23,18 @@ and commit, visit the generated preview, then wait for approval before merging
 to main or changing domains. If initial setup cannot find a branch, check
 GitHub for the ref and confirm GitHub app access before retrying.
 
-Local builds and Pages previews default to noindex. Crawling is allowed so
-robots can read that directive. No canonical or sitemap URLs are emitted
-until launch. After approval, set production-only `ASTRO_SITE` to the final
-HTTPS origin and `ENABLE_INDEXING=true` and rebuild. Keep both unset in previews.
+Production builds on Cloudflare’s `main` branch enable indexing automatically
+with the canonical origin `https://charlesgasse.com`. This does not depend on
+Cloudflare environment variables. Local builds and feature branch deployments
+remain noindex, with no canonical URLs or sitemap entries. Preview routes under
+`/previews/` stay noindex even in production. Sharing images use absolute URLs.
+Crawling stays allowed so search engines can read the indexing directives.
 
-Simulate launch and a branch preview locally with a reserved example domain.
-Inspect dist after each build and finish with the default build.
+To simulate production and a branch preview locally, inspect dist after each
+build and finish with the default local build.
 
 ```sh
-CF_PAGES=1 CF_PAGES_BRANCH=main ENABLE_INDEXING=true ASTRO_SITE=https://author.example npm run build
-CF_PAGES=1 CF_PAGES_BRANCH=feature/author-site ENABLE_INDEXING=true ASTRO_SITE=https://author.example npm run build
+CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
+CF_PAGES=1 CF_PAGES_BRANCH=feature/author-site npm run build
 npm run build
 ```

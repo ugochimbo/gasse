@@ -12,7 +12,8 @@ const { title, description, variant } = Astro.props;
 const fullTitle = title + ' | ' + name;
 const canonical = import.meta.env.PROD && Astro.site && publicRoutes.includes(Astro.url.pathname)
   ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const image = canonical ? new URL('/charles-gasse.png', canonical).href : '/charles-gasse.png';
+const image = new URL('/charles-gasse.png', 'https://charlesgasse.com/').href;
+const imageAlt = 'Charles Gasse smiling beside his bookshelf';
 ---
 <!doctype html>
 <html lang="en" id="top">
@@ -30,10 +31,15 @@ const image = canonical ? new URL('/charles-gasse.png', canonical).href : '/char
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical.href} />}
     <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1448" />
+    <meta property="og:image:height" content="1086" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
   </head>
   <body class={variant ? "hero-preview preview-" + variant : undefined}>
     <a class="skip" href="#main">Skip to content</a>
