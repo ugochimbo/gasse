@@ -2,10 +2,10 @@
 import Site from '../layouts/Site.astro';
 import Books from './Books.astro';
 import { books, contactEmail } from '../data/site';
-interface Props { variant?: 'dark' | 'light' }
-const { variant } = Astro.props;
+interface Props { variant?: 'dark' | 'light'; title?: string }
+const { variant, title = variant ? (variant === "light" ? "Light hero preview" : "Dark hero preview") : "Author" } = Astro.props;
 ---
-<Site variant={variant} title={variant ? (variant === "light" ? "Light hero preview" : "Dark hero preview") : "Author"} description="Explore Charles Gasse’s books, from Tsuro and Shumba to The Adventures of Honey the Hyena, and the African storytelling traditions behind them.">
+<Site variant={variant} title={title} description="Explore Charles Gasse’s books, from Tsuro and Shumba to The Adventures of Honey the Hyena, and the African storytelling traditions behind them.">
   <section id="home" class="hero" aria-labelledby="welcome">
     <img class="hero-portrait" src="/charles-gasse.png" width="1448" height="1086" fetchpriority="high" alt="Charles Gasse smiling beside his bookshelf" />
     <div class="wrap hero-layout">
