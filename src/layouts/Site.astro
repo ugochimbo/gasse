@@ -7,8 +7,8 @@ import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '@fontsource-variable/work-sans';
 import '../styles/theme.css';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; variant?: 'dark' | 'light' }
+const { title, description, variant } = Astro.props;
 const fullTitle = title + ' | ' + name;
 const canonical = import.meta.env.PROD && Astro.site && publicRoutes.includes(Astro.url.pathname)
   ? new URL(Astro.url.pathname, Astro.site) : undefined;
@@ -35,7 +35,7 @@ const image = canonical ? new URL('/charles-gasse.png', canonical).href : '/char
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
   </head>
-  <body>
+  <body class={variant ? "hero-preview preview-" + variant : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>

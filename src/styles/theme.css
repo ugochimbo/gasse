@@ -150,3 +150,22 @@ footer .wrap{font-size:12px}
 .buy-book:hover{background:#523825}
 .book-action details{margin-top:12px}
 .book-action summary{font-size:12px;color:#6b482a}
+
+/* Alternative hero palettes for design review */
+.preview-dark .hero{background:linear-gradient(90deg,#b7a08a 0%,#a58c77 25%,#75604e 39%,#5d4737 49%,#4a3326 63%,#251710 78%)}
+.preview-light .hero{background:linear-gradient(90deg,#f3e5d4 0%,#f0e2d0 30%,#ead8c2 48%,#ddc3a6 60%,#b58c6d 76%,#71492f 100%)}
+.hero-preview .hero:before{background:linear-gradient(180deg,#25171028,transparent 30%)}
+.hero-preview .hero-portrait{mask-image:linear-gradient(to right,#000 38%,#000f 43%,#000e 50%,#000b 59%,#0007 70%,#0003 84%,transparent 100%)}
+.preview-light .intro{color:#302115}
+.preview-light .intro h1 em,.preview-light .intro .kicker{color:#925016}
+.preview-light header .brand{color:#fff9ed}
+.preview-light .hero-book{color:#fff9ed}
+@media(max-width:720px){
+.hero-preview .hero-portrait{mask-image:linear-gradient(black 63%,transparent)}
+.preview-dark .hero{background:#685141}
+.preview-light .hero{background:#ead8c2}
+.preview-light header{background:#ead8c2;color:#302115}
+.preview-light header .brand{color:#302115}
+.preview-light .hero-book .kicker,.preview-light .hero-book-link{color:#825019}
+.hero-preview .hero:before{display:none}
+}
