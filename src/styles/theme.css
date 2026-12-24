@@ -21,7 +21,7 @@ a:hover{text-decoration-thickness:2px}
 .skip{position:fixed;top:-6rem;left:1rem;padding:1rem;background:var(--gold);color:var(--espresso);z-index:10}
 .skip:focus{top:1rem}
 .wrap{width:min(87%,1280px);margin-inline:auto}
-header{height:92px;display:flex;align-items:center;justify-content:flex-end;position:relative;z-index:2;color:#fff9e9}
+header{height:92px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;color:#fff9e9}
 nav{display:flex;gap:clamp(22px,3vw,54px);font-size:15px;font-weight:550}
 nav a{text-decoration:none;padding:10px 0}
 nav a:hover{text-decoration:underline}
