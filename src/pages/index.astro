@@ -6,23 +6,23 @@ import { books, contactEmail } from '../data/site';
 <Site title="Author" description="Explore Charles Gasse’s books, from Tsuro and Shumba to The Adventures of Honey the Hyena, and the African storytelling traditions behind them.">
   <section id="home" class="hero" aria-labelledby="welcome">
     <img class="hero-portrait" src="/charles-gasse.png" width="1448" height="1086" fetchpriority="high" alt="Charles Gasse smiling beside his bookshelf" />
-    <div class="wrap">
+    <div class="wrap hero-layout">
       <div class="intro">
         <p class="kicker">Author &amp; storyteller</p>
         <h1 id="welcome">Charles<br /><em>Gasse</em></h1>
         <p>In the stories his mother told him, even a hare could outwit a lion. Now Charles shares the humour of Zimbabwean folktales with a new generation.</p>
         <a class="jump" href="#books">Explore the books <span aria-hidden="true">↓</span></a>
       </div>
+      <a class="hero-book" href={'#book-' + books[0].isbn}>
+        <span class="kicker">The latest adventure</span>
+        <img src={books[0].image} width={books[0].width} height={books[0].height} alt={'Cover of ' + books[0].title} />
+        <span class="hero-book-title">{books[0].title}</span>
+        <span class="hero-book-link">Discover the book <span aria-hidden="true">↓</span></span>
+      </a>
     </div>
   </section>
-  <div class="ribbon">
-    <a class="wrap" href={'#book-' + books[0].isbn}>
-      <img src={books[0].image} width={books[0].width} height={books[0].height} alt="Cover of the latest Honey the Hyena book" />
-      <div><p class="kicker">Latest book</p><span>{books[0].title}</span></div>
-      <span class="arrow" aria-hidden="true">↓</span>
-    </a>
-  </div>
   <Books />
+  <div class="section-divider" aria-hidden="true"><span></span></div>
   <section id="about" class="wrap" aria-labelledby="bio">
     <div>
       <h2 id="bio">Beyond the Books</h2>

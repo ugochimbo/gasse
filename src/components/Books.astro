@@ -7,12 +7,14 @@ import FindBook from './FindBook.astro';
     <h2 id="collection-title">The collection</h2>
     <div class="shelf">
       {books.map((book, i) => (
-        <article id={'book-' + book.isbn}>
+        <article class="book-card" id={'book-' + book.isbn}>
           <div class="art"><img src={book.image} alt={'Cover of ' + book.title} width={book.width} height={book.height} loading="lazy" /></div>
+          <div class="book-copy">
           <p class="kicker">{i === 0 ? 'Latest book · Honey 02' : i === 1 ? 'Honey 01' : 'Zimbabwean folktale'}</p>
           <h3>{book.title}</h3>
           <p>{book.description}</p>
-          <FindBook isbn={book.isbn} />
+          </div>
+          <div class="book-action"><FindBook isbn={book.isbn} /></div>
         </article>
       ))}
     </div>
