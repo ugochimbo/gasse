@@ -83,8 +83,8 @@ footer .wrap{font-size:12px}
 
 /* Hero portrait, introduction and latest release */
 .hero{min-height:clamp(700px,53vw,860px)}
-.hero-portrait{width:53%;object-position:44% center}
-.hero:before{background:linear-gradient(180deg,#180c04bb,transparent 23%),linear-gradient(90deg,transparent 20%,#25171050 31%,var(--espresso) 47%)}
+.hero-portrait{width:53%;object-position:44% center;mask-image:linear-gradient(to right,#000 54%,#000e 59%,#0009 65%,#0003 72%,transparent 78%)}
+.hero:before{background:linear-gradient(180deg,#180c04bb,transparent 23%)}
 .hero-layout{display:grid;grid-template-columns:39% 31% 26%;gap:2%;align-items:center;padding:140px 0 70px}
 .intro{grid-column:2;margin:0;padding:0}
 .intro h1{font-size:clamp(54px,5.6vw,88px)}
@@ -122,7 +122,7 @@ footer .wrap{font-size:12px}
 }
 @media(max-width:720px){
 .hero{min-height:0;padding-bottom:42px}
-.hero-portrait{width:100%}
+.hero-portrait{width:100%;mask-image:linear-gradient(black 74%,transparent)}
 .hero-layout{display:flex;flex-direction:column;gap:42px;padding:0}
 .hero:before{display:none}
 .intro{width:100%}
