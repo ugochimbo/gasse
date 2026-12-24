@@ -6,23 +6,32 @@ import { books, contactEmail } from '../data/site';
 <Site title="Author" description="Explore Charles Gasse’s books, from Tsuro and Shumba to The Adventures of Honey the Hyena, and the African storytelling traditions behind them.">
   <section id="home" class="hero" aria-labelledby="welcome">
     <img class="hero-portrait" src="/charles-gasse.png" width="1448" height="1086" fetchpriority="high" alt="Charles Gasse smiling beside his bookshelf" />
-    <div class="wrap">
+    <div class="wrap hero-layout">
       <div class="intro">
         <p class="kicker">Author &amp; storyteller</p>
         <h1 id="welcome">Charles<br /><em>Gasse</em></h1>
         <p>In the stories his mother told him, even a hare could outwit a lion. Now Charles shares the humour of Zimbabwean folktales with a new generation.</p>
         <a class="jump" href="#books">Explore the books <span aria-hidden="true">↓</span></a>
       </div>
+      <a class="hero-book" href={'#book-' + books[0].isbn}>
+        <span class="kicker">The latest adventure</span>
+        <img src={books[0].image} width={books[0].width} height={books[0].height} alt={'Cover of ' + books[0].title} />
+        <span class="hero-book-link">Discover the book <span aria-hidden="true">↓</span></span>
+      </a>
     </div>
   </section>
-  <div class="ribbon">
-    <a class="wrap" href={'#book-' + books[0].isbn}>
-      <img src={books[0].image} width={books[0].width} height={books[0].height} alt="Cover of the latest Honey the Hyena book" />
-      <div><p class="kicker">Latest book</p><span>{books[0].title}</span></div>
-      <span class="arrow" aria-hidden="true">↓</span>
-    </a>
-  </div>
+  <aside class="amazon-banner" aria-label="Charles Gasse on Amazon">
+    <div class="wrap">
+      <div><p class="kicker">Continue the adventure</p><p>Explore Charles Gasse’s books on Amazon.</p></div>
+      <a href="https://www.amazon.de/stores/Charles-Gasse/author/B08NHST31R">Visit Charles’s Amazon author page <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
   <Books />
+  <div class="section-divider" aria-hidden="true">
+    <span></span>
+    <svg viewBox="0 0 48 36" fill="none"><path d="M24 8C18 3 10 3 3 5v25c7-2 15-2 21 3 6-5 14-5 21-3V5c-7-2-15-2-21 3Zm0 0v25M8 11c4-1 8 0 11 2M8 17c4-1 8 0 11 2M29 13c3-2 7-3 11-2M29 19c3-2 7-3 11-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span></span>
+  </div>
   <section id="about" class="wrap" aria-labelledby="bio">
     <div>
       <h2 id="bio">Beyond the Books</h2>
