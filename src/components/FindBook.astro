@@ -1,8 +1,12 @@
 ---
-interface Props { isbn: string }
-const { isbn } = Astro.props;
+interface Props { isbn: string; title: string }
+const { isbn, title } = Astro.props;
+const amazonUrl = 'https://www.amazon.de/s?k=' + encodeURIComponent(isbn);
 ---
+<a class="buy-book" href={amazonUrl} aria-label={'View ' + title + ' on Amazon'}>
+  View on Amazon <span aria-hidden="true">↗</span>
+</a>
 <details>
-  <summary>Find the book</summary>
+  <summary>Bookshops &amp; libraries</summary>
   <p>Ask a bookshop or library for ISBN {isbn}, or <a href={'https://search.worldcat.org/search?q=bn%3A' + isbn}>search WorldCat</a>.</p>
 </details>

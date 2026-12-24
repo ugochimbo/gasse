@@ -14,7 +14,7 @@ import FindBook from './FindBook.astro';
           <h3>{book.title}</h3>
           <p>{book.description}</p>
           </div>
-          <div class="book-action"><FindBook isbn={book.isbn} /></div>
+          <div class="book-action"><FindBook isbn={book.isbn} title={book.title} /></div>
         </article>
       ))}
     </div>
